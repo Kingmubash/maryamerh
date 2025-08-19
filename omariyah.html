@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maryam • RN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fbc2eb;   /* blush pink */
+      --bg2:#a6c1ee;   /* lavender blue */
+      --ink:#1f2937;   /* slate-800 */
+      --card:rgba(255,255,255,.6);
+      --glass:rgba(255,255,255,.35);
+      --ring:#ff6aa2;
+      --accent:#7c9cf4;
+    }
+    *{margin:0; padding:0; box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background: linear-gradient(120deg,var(--bg1),var(--bg2));
+      background-size: 200% 200%;
+      animation: gradientFlow 12s ease-in-out infinite;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+
+    /* Floating icons */
+    .floaters span{
+      position:absolute; font-size:26px; opacity:.25; filter:blur(.2px);
+      animation: float 10s ease-in-out infinite;
+      user-select:none; pointer-events:none;
+    }
+    .floaters span:nth-child(odd){animation-duration:12s}
+    .floaters span:nth-child(3n){animation-duration:15s; opacity:.18}
+
+    @keyframes float{ 0%{ transform: translateY(0) } 50%{ transform: translateY(-24px)} 100%{ transform: translateY(0) } }
+    @keyframes gradientFlow{ 0%{background-position: 0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    @keyframes fadeUp{ from{opacity:0; transform: translateY(18px)} to{opacity:1; transform: translateY(0)} }
+
+    /* NAV */
+    nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: var(--glass);
+      border-bottom:1px solid rgba(255,255,255,.35);
+    }
+    .nav-wrap{max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 18px}
+    .brand{font-weight:700; letter-spacing:.4px}
+    .brand .dot{color:var(--ring)}
+    .links a{
+      text-decoration:none; margin-left:16px; font-weight:500; color:#111826; opacity:.9;
+      padding:8px 12px; border-radius:999px; transition:.25s;
+    }
+    .links a:hover{background:rgba(255,255,255,.5)}
+
+    /* HERO */
+    header.hero{
+      position:relative; height:84vh; display:grid; place-items:center; text-align:center; color:#0f172a;
+    }
+    .hero-card{
+      background: var(--card); border:1px solid rgba(255,255,255,.55); border-radius:28px; padding:40px 28px; width:min(92%, 860px);
+      box-shadow: 0 20px 60px rgba(31,41,55,.18);
+      animation: fadeUp .8s ease both;
+    }
+    .badge{display:inline-flex; align-items:center; gap:8px; font-weight:600; padding:6px 12px; border-radius:999px; background:#ffffffaa; border:1px solid #fff; margin-bottom:14px}
+    .badge .pulse{display:inline-block; width:8px; height:8px; border-radius:999px; background:var(--ring); box-shadow:0 0 0 0 rgba(255,106,162,.7); animation:pulse 1.8s infinite}
+    @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(255,106,162,.7)} 70%{box-shadow:0 0 0 14px rgba(255,106,162,0)} 100%{box-shadow:0 0 0 0 rgba(255,106,162,0)} }
+    h1{font-size:clamp(32px,6vw,56px); line-height:1.05; letter-spacing:.3px}
+    .sub{margin-top:10px; font-weight:400; opacity:.9}
+    .cta{margin-top:22px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .btn{
+      border:none; padding:12px 18px; border-radius:999px; cursor:pointer; font-weight:600; transition: transform .15s ease, box-shadow .3s ease;
+      background:#111827; color:white; box-shadow:0 8px 24px rgba(0,0,0,.25)
+    }
+    .btn.soft{background:white; color:#111827; border:1px solid rgba(0,0,0,.05)}
+    .btn:hover{ transform: translateY(-2px)}
+
+    /* SECTIONS */
+    section{padding:64px 18px}
+    .container{max-width:1100px; margin:0 auto}
+
+    /* ABOUT */
+    .about{
+      display:grid; grid-template-columns: 140px 1fr; gap:20px; align-items:center;
+      background: var(--card); border-radius:26px; padding:22px; border:1px solid rgba(255,255,255,.55);
+    }
+    .avatar{width:140px; height:140px; border-radius:999px; object-fit:cover; border:4px solid #fff; box-shadow:0 10px 24px rgba(0,0,0,.18)}
+    .about h2{font-size:clamp(22px,3.8vw,32px)}
+    .about p{opacity:.95; margin-top:6px}
+    @media (max-width:700px){ .about{grid-template-columns:1fr; text-align:center} .about .meta{display:flex; flex-direction:column; align-items:center} }
+
+    /* GALLERY */
+    .grid{
+      display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:18px
+    }
+    .card{
+      position:relative; overflow:hidden; border-radius:20px; background:#ffffff80; border:1px solid rgba(255,255,255,.7);
+      box-shadow:0 12px 30px rgba(0,0,0,.15); transform: translateY(8px); opacity:0;
+      transition: transform .35s ease, box-shadow .35s ease, opacity .35s ease;
+    }
+    .card img{ width:100%; height:280px; object-fit:cover; display:block; filter:saturate(1.05)}
+    .card:hover{ transform: translateY(-4px); box-shadow:0 18px 42px rgba(0,0,0,.22) }
+
+    /* TRIBUTE */
+    .tribute{
+      background: var(--card); border:1px solid rgba(255,255,255,.55); border-radius:26px; padding:28px; text-align:center
+    }
+    .quote{font-size:clamp(18px,2.8vw,22px)}
+
+    /* FOOTER */
+    footer{ text-align:center; padding:28px 18px; opacity:.9 }
+
+    /* Reveal on scroll */
+    .reveal{opacity:1 !important; transform: translateY(0) !important}
+  </style>
+</head>
+<body>
+  <!-- FLOATING HEARTS & MED ICONS -->
+  <div class="floaters" aria-hidden="true">
+    <span style="left:6%; top:18%">❤️</span>
+    <span style="left:20%; top:70%">🩺</span>
+    <span style="left:48%; top:10%">✨</span>
+    <span style="left:72%; top:28%">💗</span>
+    <span style="left:86%; top:66%">🫶</span>
+    <span style="left:34%; top:84%">🩷</span>
+  </div>
+
+  <nav>
+    <div class="nav-wrap">
+      <div class="brand">Maryam<span class="dot">•</span>RN</div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#tribute">Tribute</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-card">
+      <div class="badge"><span class="pulse"></span> Registered Nurse (RN)</div>
+      <h1>Welcome to <strong>Maryam's</strong> World ✨</h1>
+      <p class="sub">Compassion • Care • Inspiration</p>
+      <div class="cta">
+        <a class="btn" href="#gallery">View Gallery</a>
+        <a class="btn soft" href="#about">About Maryam</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="about card reveal">
+        <img class="avatar" src="omariyah 1.jpg" alt="Maryam portrait" />
+        <div class="meta">
+          <h2>About Maryam</h2>
+          <p>
+            Maryam is a <strong>Registered Nurse (RN)</strong> whose gentleness meets strength, and whose skill is guided by a kind heart. Beyond the scrubs, she’s a true friend and an inspiration — the kind of person who makes every room brighter.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <h2 style="text-align:center; font-size:clamp(22px,3.6vw,34px)">Gallery 📸</h2>
+      <p style="text-align:center; opacity:.85">Moments that tell her story — calm, courage, and glow.</p>
+      <div class="grid" style="margin-top:22px">
+        <!-- Replace/add as many images as you have in the Omariyah folder -->
+        <figure class="card"><img src="omariyah 1.jpg" alt="Maryam photo 1"></figure>
+        <figure class="card"><img src="omariyah 2.jpg" alt="Maryam photo 2"></figure>
+        <figure class="card"><img src="omariyah 3.jpg" alt="Maryam photo 3"></figure>
+        <figure class="card"><img src="omariyah 4.jpg" alt="Maryam photo 4"></figure>
+        <figure class="card"><img src="omariyah 5.jpg" alt="Maryam photo 5"></figure>
+        <figure class="card"><img src="omariyah 6.jpg" alt="Maryam photo 6"></figure>
+        <figure class="card"><img src="omariyah 7.jpg" alt="Maryam photo 7"></figure>
+        <figure class="card"><img src="omariyah 8.jpg" alt="Maryam photo 8"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tribute">
+    <div class="container">
+      <div class="tribute reveal">
+        <p class="quote">“Maryam — you heal with your hands and with your heart. This page is a small tribute to your light.” 💖</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with ❤️ & admiration — just for <strong>Maryam RN</strong>.
+  </footer>
+
+  <script>
+    // Simple reveal-on-scroll using IntersectionObserver
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('reveal'); io.unobserve(e.target); } })
+    },{threshold:.12});
+    document.querySelectorAll('.card').forEach(el=>io.observe(el));
+    document.querySelectorAll('.tribute').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
